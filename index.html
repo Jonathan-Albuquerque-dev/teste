@@ -5,16 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
   </head>
-  <body>
-    <form
-      action="https://formsubmit.co/carlosjonathan150@gmail.com"
-      method="POST"
-    >
-      <input type="text" name="nome" placeholder="Seu nome" required />
-      <input type="email" name="email" placeholder="Seu email" required />
-      <textarea name="mensagem" placeholder="Digite sua mensagem"></textarea>
+  <form id="meuForm">
+  <input type="text" name="nome" required>
+  <input type="email" name="email" required>
+  <textarea name="mensagem"></textarea>
+  <button type="submit">Enviar</button>
+</form>
 
-      <button type="submit">Enviar</button>
-    </form>
+<p id="sucesso" style="display:none; color:green;">
+  ✅ Mensagem enviada com sucesso!
+</p>
+<script>
+document.getElementById("meuForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+
+  fetch("https://formsubmit.co/ajax/seuemail@gmail.com", {
+    method: "POST",
+    body: data
+  })
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("sucesso").style.display = "block";
+    form.reset();
+  })
+  .catch(error => alert("Erro ao enviar"));
+});
+</script>
   </body>
 </html>
